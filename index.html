@@ -1,166 +1,106 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tebak Kata</title>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101e31">
+<title>TaskMate — Teman produktivitas</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:600 16px system-ui,"Trebuchet MS",sans-serif;color:#f3ecff;background:radial-gradient(circle at 50% -10%,#4b2278,#150a24 65%) fixed;display:flex;justify-content:center;padding:14px}
-main{width:100%;max-width:420px;text-align:center}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-h1{display:flex;gap:4px;margin:0}
-h1 i{width:34px;height:34px;font-size:20px;display:grid;place-items:center;border-radius:7px;font-style:normal;font-weight:800}
-.sc{display:flex;gap:14px;font-size:12px;line-height:1.1;opacity:.9}
-.sc b{display:block;font-size:20px}
-#tm{min-height:2.8em;font-size:14px;color:#cdb8ee;white-space:pre-line;margin-bottom:6px}
-.r{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
-.r i{aspect-ratio:1;display:grid;place-items:center;font:800 clamp(24px,8vw,34px) system-ui;text-transform:uppercase;border:2px solid #4d3470;border-radius:8px}
-i.p{border-color:#a98bd3;animation:pp .12s}
-i.f{animation:fl .5s both}
-i.v{animation:bn .6s}
-i.t{background:#19b08a;border-color:#19b08a;color:#fff}
-i.a{background:#f2b632;border-color:#f2b632;color:#2a1240}
-i.x{background:#4a3763;border-color:#4a3763;color:#fff}
-.s{animation:sh .3s}
-@keyframes pp{50%{transform:scale(1.12)}}
-@keyframes fl{50%{transform:rotateX(90deg)}}
-@keyframes bn{40%{transform:translateY(-14px)}}
-@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-#ms{min-height:1.8em;margin:8px 0;color:#f2b632}
-#kb div{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
-#kb button{flex:1;max-width:40px;height:50px;border:0;border-radius:6px;background:#6b4e92;color:#fff;font-weight:700;font-size:15px;font-family:inherit;text-transform:uppercase;cursor:pointer}
-#kb .w{max-width:58px}
-#kb [data-s=t]{background:#19b08a}
-#kb [data-s=a]{background:#f2b632;color:#2a1240}
-#kb [data-s=x]{background:#34244a;color:#8c77a8}
-.ac{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.ac button{padding:9px 14px;border-radius:20px;border:2px solid #a98bd3;background:0;color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.ac button:disabled{opacity:.4;cursor:default}
-button:focus-visible{outline:3px solid #f2b632}
-small{display:block;margin-top:14px;font-size:12px;color:#a893c9;font-weight:400}
-@media(prefers-reduced-motion){*{animation:none!important}}
+:root{--bg:#0b1424;--panel:#142238;--panel2:#1a2b42;--line:#293b54;--ink:#eff6fb;--muted:#a7b8cb;--teal:#60e1ce;--purple:#b9a4ff;--gold:#f5d08a;--danger:#ff9b9d;--shadow:0 18px 55px #050b1680;color-scheme:dark}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 2%,#22345d 0,transparent 43%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button{border:0;color:inherit}a{color:var(--teal);overflow-wrap:anywhere}h1,h2,h3,p{margin:0}button:disabled{opacity:.45;cursor:not-allowed}.app{display:flex;min-height:100vh}.side{width:244px;flex:none;position:sticky;top:0;height:100vh;padding:30px 20px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:#0e1a2c}.brand{display:flex;gap:12px;align-items:center;margin:0 0 44px 7px}.logo{width:45px;height:45px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--teal),#9c9cfe);color:#102338;font-weight:900;font-size:25px;box-shadow:0 0 26px #60e1ce33}.brand strong{display:block;font-size:23px;letter-spacing:-1px;line-height:1.1}.brand span{font-size:11px;color:var(--muted);letter-spacing:1.1px}.nav{display:flex;flex-direction:column;gap:9px}.nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:15px 13px;background:none;border-radius:13px;color:var(--muted);font-weight:650;min-height:52px}.nav button.active{background:#253750;color:var(--teal);box-shadow:inset 3px 0 var(--teal)}.nav button:hover{background:#23334a}.nav-icon{font-size:21px;width:25px;text-align:center}.side-foot{margin-top:auto;border:1px solid #30465b;padding:14px;border-radius:15px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:7px;box-shadow:0 0 8px var(--teal)}main{width:100%;max-width:1350px;margin:0 auto;padding:30px 40px 50px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 23px}.eyebrow{color:var(--muted);font-size:13px}.top h1{font-size:27px;letter-spacing:-.8px}.btn{padding:13px 18px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);min-height:49px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:normal}.btn:hover{filter:brightness(1.13)}.btn.primary{background:linear-gradient(115deg,var(--teal),#9eb6ff);color:#0d2735;border:0;box-shadow:0 8px 24px #66d7c523}.btn.danger{color:var(--danger);background:#392a3b}.btn.ghost{background:transparent}.small{min-height:43px;padding:9px 13px;font-size:13px}.hero{border:1px solid #48617b;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(110deg,#1e3651 5%,#253755 56%,#3d3c64);padding:34px;min-height:190px;display:flex;align-items:center;box-shadow:var(--shadow)}.hero-content{position:relative;z-index:1;max-width:620px}.hero-tag{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--gold);font-size:13px;letter-spacing:.3px;margin-bottom:9px}.hero h2{font-size:clamp(26px,4vw,39px);line-height:1.14;letter-spacing:-1.1px;margin-bottom:11px}.hero p{color:#cbd8e9;max-width:440px}.batik{position:absolute;inset:0 0 0 45%;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000 40%);background-color:transparent;background-image:radial-gradient(ellipse 16px 34px at 50% 0%,transparent 66%,#d4c795 69% 73%,transparent 77%),radial-gradient(ellipse 16px 34px at 50% 100%,transparent 66%,#d4c795 69% 73%,transparent 77%),radial-gradient(ellipse 34px 16px at 0% 50%,transparent 66%,#d4c795 69% 73%,transparent 77%),radial-gradient(ellipse 34px 16px at 100% 50%,transparent 66%,#d4c795 69% 73%,transparent 77%),radial-gradient(circle at 50% 50%,#91e5d2 0 3px,transparent 4px),radial-gradient(circle at 0% 0%,#b9a4ff 0 3px,transparent 4px);background-size:68px 68px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:19px 0 25px}.stat{background:#15243a;border:1px solid var(--line);padding:16px;border-radius:17px;min-width:0}.stat-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-weight:650}.stat .num{font-size:31px;font-weight:800;line-height:1.3;margin-top:5px;letter-spacing:-1px}.stat:nth-child(2) .num{color:var(--gold)}.stat:nth-child(3) .num{color:var(--danger)}.stat:nth-child(4) .num{color:var(--teal)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.section-title h2{font-size:22px;letter-spacing:-.4px}.section-title p{font-size:13px;color:var(--muted)}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.search{flex:1;min-width:190px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#101e31;border-radius:13px;padding:0 14px}.search input{border:0;background:transparent;width:100%;padding:14px 0;color:var(--ink);outline:none}.search input:focus{outline:none}.search:focus-within{outline:2px solid var(--teal)}.filter{display:flex;gap:6px;overflow:auto;margin:0 0 17px;padding-bottom:4px}.filter button{flex:none;border:1px solid var(--line);background:#15243a;border-radius:999px;padding:10px 17px;color:var(--muted);font-weight:650;min-height:44px}.filter button.active{background:#223e47;border-color:#60e1ce70;color:var(--teal)}.panel{border:1px solid var(--line);border-radius:20px;background:#15243a;padding:20px}.task-list{display:grid;gap:13px}.task{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:16px;padding:18px;background:linear-gradient(110deg,#192a41,#15243a);min-width:0}.task.urgent{border-left-color:var(--gold)}.task.late{border-left-color:var(--danger)}.task.done{border-left-color:#73859d;opacity:.85}.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.task h3{font-size:19px;overflow-wrap:anywhere;margin:6px 0 3px;line-height:1.3}.tag{font-size:11px;font-weight:750;color:var(--purple);background:#2d2b4e;padding:4px 9px;border-radius:7px;display:inline-block;overflow-wrap:anywhere;max-width:100%}.time{font-size:12px;font-weight:750;background:#223f49;color:var(--teal);border-radius:8px;padding:7px 10px;text-align:right;flex:none}.urgent .time{background:#443d39;color:var(--gold)}.late .time{background:#463044;color:var(--danger)}.done .time{background:#29384a;color:var(--muted)}.deadline{font-size:13px;color:var(--muted);margin:4px 0 13px}.details{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:12px}.detail{min-width:0;overflow-wrap:anywhere;font-size:14px}.detail small{display:block;color:var(--muted);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.5px}.notes{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px;margin:12px 0 0}.task-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.task-actions .btn:first-child{flex:1}.empty{padding:42px 20px;text-align:center;border:1px dashed #415773;border-radius:20px;background:#142238aa}.empty-symbol{margin:0 auto 15px;width:82px;height:82px;border-radius:24px;display:grid;place-items:center;font-size:36px;color:var(--teal);background:linear-gradient(135deg,#2b4c58,#343f64);border:1px solid #49667e;transform:rotate(-5deg)}.empty h3{font-size:21px}.empty p{color:var(--muted);max-width:360px;margin:8px auto 19px}.empty .btn{margin:4px}.notice{display:flex;align-items:flex-start;gap:12px;background:#1d3246;border:1px solid #35546b;border-radius:15px;padding:14px 16px;margin-bottom:18px;color:#dbe8f8}.notice p{color:var(--muted);font-size:13px}.notice strong{font-size:14px}.notice .btn{margin-left:auto;flex:none}.view[hidden]{display:none!important}.view{animation:appear .2s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.setting-grid{display:grid;gap:14px}.setting-grid h3{font-size:18px;margin-bottom:7px}.setting-grid p{color:var(--muted);font-size:14px;margin-bottom:12px}.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.check{display:flex;gap:12px;align-items:center;background:#1c2d44;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:48px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal);flex:none}.reminder-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.reminder-row:last-child{border:0}.reminder-row div{min-width:0;overflow-wrap:anywhere}.reminder-row small{color:var(--muted)}.activity{display:grid;gap:12px}.activity article{padding:14px;border:1px solid var(--line);border-radius:13px;background:#1b2b42}.activity small{color:var(--muted)}.subtle{color:var(--muted);font-size:13px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.mobile-head,.mobile-nav{display:none}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px;min-width:0}.field label{font-size:13px;font-weight:700;color:#d5e1ee}.field input,.field textarea,.field select,.toolbar select{width:100%;background:#0e1c2e;border:1px solid #3a4d65;border-radius:12px;padding:12px;color:var(--ink);min-height:48px;min-width:0}.toolbar select{width:auto;max-width:100%;font-size:14px}.field textarea{resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.dialog{background:#17263c;color:var(--ink);border:1px solid #435875;border-radius:21px;width:min(630px,calc(100% - 24px));max-height:90dvh;padding:0;box-shadow:0 24px 90px #0009;overflow:auto}.dialog::backdrop{background:#050b14b8;backdrop-filter:blur(4px)}.dialog-inner{padding:23px}.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.dialog-head h2{font-size:25px;letter-spacing:-.5px}.icon-btn{border:1px solid var(--line);border-radius:12px;width:45px;height:45px;background:#22344c;font-size:22px;flex:none}.actions{display:flex;gap:10px;margin-top:20px}.actions .primary{flex:1}.toast{position:fixed;z-index:100;bottom:24px;right:24px;max-width:calc(100% - 32px);background:#284a52;color:#e2fff8;border:1px solid #68c9b8;border-radius:12px;padding:13px 18px;box-shadow:var(--shadow);display:none;overflow-wrap:anywhere}.toast.show{display:block}.progress{height:7px;background:#293a52;border-radius:9px;overflow:hidden;margin-top:12px}.progress div{height:100%;background:linear-gradient(90deg,var(--teal),var(--purple));transition:width .3s}.muted{color:var(--muted)}.warn{color:var(--gold)}.section-space{margin-top:22px}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:940px){.side{width:190px;padding:23px 12px}.brand{margin-left:4px}.brand strong{font-size:21px}main{padding:25px 23px}.stat{padding:13px}.stat-label{font-size:11px}}@media(max-width:670px){.side{display:none}.app{display:block}.mobile-head{display:flex;align-items:center;gap:9px;padding:17px 17px 0}.mobile-head .logo{width:36px;height:36px;font-size:20px}.mobile-head strong{font-size:22px;letter-spacing:-.8px}.mobile-head span{margin-left:auto;font-size:12px;color:var(--muted)}main{padding:18px 14px 100px}.top{gap:7px;margin-bottom:15px}.top h1{font-size:22px}.eyebrow{font-size:12px}.top .btn{min-height:48px;padding:10px 13px;font-size:13px}.hero{padding:23px 20px;min-height:170px;border-radius:19px}.hero h2{font-size:28px}.hero p{font-size:14px}.batik{inset:0 0 0 35%;opacity:.36}.stats{grid-template-columns:repeat(2,1fr);gap:9px;margin:13px 0 22px}.stat{padding:13px;border-radius:14px}.stat-label{font-size:12px}.stat .num{font-size:28px}.section-title h2{font-size:20px}.section-title p{font-size:12px}.notice{padding:13px;flex-wrap:wrap}.notice .btn{width:100%;margin:0}.toolbar{gap:7px}.search{min-width:140px}.toolbar select{font-size:12px;padding:10px;max-width:42%}.filter{margin-right:-14px;padding-right:14px}.task{padding:14px}.task h3{font-size:17px}.time{font-size:11px;padding:6px;max-width:112px}.details{gap:8px}.task-actions .btn{font-size:12px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#101c2df5;border-top:1px solid #354860;padding:7px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}.mobile-nav button{flex:1;background:none;min-height:57px;border-radius:11px;color:var(--muted);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}.mobile-nav button.active{color:var(--teal);background:#21364a}.mobile-nav .nav-icon{font-size:21px}.toast{bottom:86px;right:14px}.dialog-inner{padding:18px}.form-grid{gap:9px}.checks{grid-template-columns:1fr}.panel{padding:16px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+</head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand"><div class="logo">✓</div><div><strong>TaskMate</strong><span>FOKUS • TERATUR</span></div></div><nav class="nav" aria-label="Navigasi utama"><button data-view="home" class="active"><span class="nav-icon">⌂</span> Beranda</button><button data-view="reminders"><span class="nav-icon">◷</span> Pengingat <span id="navCount"></span></button><button data-view="settings"><span class="nav-icon">⚙</span> Pengaturan</button></nav><div class="side-foot"><span class="dot"></span><strong>Ruang pribadi</strong><br>Data tersimpan di browser perangkat ini.</div></aside>
+<header class="mobile-head"><div class="logo">✓</div><strong>TaskMate</strong><span>Ruang produktifmu</span></header>
 <main>
-<header><h1><i class=t>T</i><i class=a>E</i><i class=x>B</i><i class=t>A</i><i class=a>K</i></h1>
-<div class=sc><div><b id=sc></b>Skor</div><div><b id=kk></b>Beruntun</div><div><b id=bb></b>Rekor</div></div></header>
-<div id=tm></div><div id=g></div><div id=ms></div><div id=kb></div>
-<div class=ac><button id=hb></button><button id=sb hidden>Salin hasil</button><button id=nb></button></div>
-<small>Hijau: huruf dan posisi tepat. Kuning: huruf ada, posisinya salah. Abu-abu: huruf tidak ada. Tebakan boleh berupa 5 huruf apa saja.</small>
+<div class="top"><div><div class="eyebrow" id="today"></div><h1 id="pageTitle">Beranda tugas</h1></div><button class="btn primary" id="addTop">＋ Tambah tugas</button></div>
+<section class="view" id="home">
+<div class="hero"><div class="batik" aria-hidden="true"></div><div class="hero-content"><div class="hero-tag"><span>✦</span> TaskMate</div><h2>Deadline dekat?<br>Tetap tenang.</h2><p>Kelola tugas kuliah, pekerjaan, dan rencana pribadi dalam satu tempat.</p></div></div>
+<div class="stats"><div class="stat"><div class="stat-label">▤ &nbsp; Semua tugas</div><div class="num" id="total">0</div></div><div class="stat"><div class="stat-label">◷ &nbsp; Dalam 24 jam</div><div class="num" id="soon">0</div></div><div class="stat"><div class="stat-label">! &nbsp; Terlambat</div><div class="num" id="late">0</div></div><div class="stat"><div class="stat-label">✓ &nbsp; Selesai</div><div class="num" id="done">0</div><div class="progress" aria-hidden="true"><div id="progress" style="width:0%"></div></div></div></div>
+<div id="homeNotice"></div>
+<div class="section-title"><div><h2>Daftar tugas</h2><p id="taskCount">0 tugas tersimpan</p></div></div>
+<div class="toolbar"><div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari tugas, mata kuliah..." aria-label="Cari tugas"></div><select id="sort" aria-label="Urutkan tugas"><option value="deadline">Deadline terdekat</option><option value="new">Terbaru dibuat</option><option value="priority">Prioritas</option></select></div>
+<div class="filter" id="filters" aria-label="Filter tugas"><button data-filter="all" class="active">Semua</button><button data-filter="active">Belum selesai</button><button data-filter="soon">Mendekati deadline</button><button data-filter="late">Terlambat</button><button data-filter="done">Selesai</button></div>
+<div id="taskList" class="task-list"></div>
+</section>
+<section class="view" id="reminders" hidden>
+<div class="notice"><div style="font-size:23px">◷</div><div><strong>Pengingat semakin sering mendekati deadline</strong><p id="scheduleText"></p><p>Pengingat di halaman berjalan selama TaskMate dibuka. Notifikasi perangkat bergantung pada izin browser.</p></div></div>
+<div class="panel"><div class="section-title"><h2>Pengingat berikutnya</h2></div><div id="upcoming"></div></div>
+<div class="section-title section-space"><h2>Riwayat pengingat</h2><button class="btn small ghost" id="clearHistory">Hapus riwayat</button></div><div id="history" class="activity"></div>
+</section>
+<section class="view" id="settings" hidden>
+<div class="setting-grid">
+<div class="panel"><h3>Notifikasi perangkat</h3><p id="notificationStatus"></p><div class="row"><button class="btn primary" id="enableNotification">Aktifkan notifikasi</button><button class="btn" id="testNotification">Uji notifikasi</button></div><p class="subtle" style="margin:12px 0 0">File HTML mandiri tidak bisa menjadwalkan notifikasi browser saat aplikasi ditutup. Gunakan ekspor kalender agar aplikasi kalender yang mendukung alarm dapat mengingatkanmu.</p></div>
+<div class="panel"><h3>Ritme pengingat</h3><p>Pilih kapan TaskMate harus mengingatkan sebelum waktu pengumpulan. Perubahan berlaku untuk semua tugas aktif dengan pengingat menyala.</p><div id="checks" class="checks"></div><label class="check"><input type="checkbox" id="overdueRepeat"> Ingatkan setiap hari setelah terlambat</label></div>
+<div class="panel"><h3>Ekspor kalender</h3><p>Unduh seluruh tugas aktif sebagai acara kalender (.ics), dengan alarm sesuai ritme pengingat. Dukungan alarm impor bergantung pada aplikasi kalender.</p><button class="btn" id="exportCalendar">Unduh kalender (.ics)</button></div>
+<div class="panel"><h3>Cadangan data</h3><p>Data tidak dikirim ke server. Simpan cadangan JSON sebelum pindah perangkat, browser, atau menghapus data browser.</p><div class="row"><button class="btn" id="backup">Unduh cadangan</button><button class="btn" id="restore">Pulihkan cadangan</button><input hidden type="file" id="restoreFile" accept=".json,application/json"></div></div>
+</div>
+</section>
 </main>
+<nav class="mobile-nav" aria-label="Navigasi seluler"><button data-view="home" class="active"><span class="nav-icon">⌂</span>Beranda</button><button data-view="reminders"><span class="nav-icon">◷</span>Pengingat</button><button data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button></nav>
+</div>
+<dialog id="taskDialog" class="dialog"><form id="taskForm" class="dialog-inner"><div class="dialog-head"><div><h2 id="dialogTitle">Tambah tugas</h2><p class="subtle">Isi detail agar tidak lupa saat pengumpulan.</p></div><button type="button" id="closeDialog" class="icon-btn" aria-label="Tutup">×</button></div>
+<div class="field"><label for="name">Nama tugas *</label><input id="name" required maxlength="180" placeholder="Contoh: Makalah komunikasi organisasi"></div>
+<div class="form-grid"><div class="field"><label for="category">Mata kuliah / kategori</label><input id="category" maxlength="100" placeholder="Contoh: Komunikasi"></div><div class="field"><label for="priority">Prioritas</label><select id="priority"><option value="normal">Normal</option><option value="high">Tinggi</option><option value="low">Rendah</option></select></div></div>
+<div class="field"><label for="deadline">Tanggal dan jam deadline *</label><input type="datetime-local" id="deadline" required><span class="subtle">Waktu mengikuti zona waktu perangkat.</span></div>
+<div class="form-grid"><div class="field"><label for="format">Bentuk tugas *</label><input id="format" list="formats" required maxlength="120" placeholder="PDF, PPT, cetak..."><datalist id="formats"><option>PDF</option><option>Word (DOCX)</option><option>PowerPoint (PPTX)</option><option>Video</option><option>Presentasi langsung</option><option>Tulis tangan / cetak</option><option>Link website</option></datalist></div><div class="field"><label for="place">Dikumpulkan di mana? *</label><input id="place" list="places" required maxlength="240" placeholder="LMS, kelas, email..."><datalist id="places"><option>Google Classroom</option><option>LMS kampus</option><option>WhatsApp</option><option>Email dosen</option><option>Google Drive</option><option>Langsung di kelas</option></datalist></div></div>
+<div class="field"><label for="link">Tautan pengumpulan (opsional)</label><input id="link" type="url" maxlength="1000" placeholder="https://..."></div>
+<div class="field"><label for="notes">Cara pengumpulan / catatan</label><textarea id="notes" rows="3" maxlength="1500" placeholder="Nama file, aturan pengumpulan, instruksi dosen, anggota kelompok..."></textarea></div>
+<label class="check"><input type="checkbox" id="taskReminder" checked> Aktifkan pengingat untuk tugas ini</label>
+<div class="actions"><button type="button" class="btn" id="cancelDialog">Batal</button><button type="submit" class="btn primary">Simpan tugas</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-// [kata, tema, petunjuk]
-const Q=[
-["buaya","Hewan","Reptil bergigi tajam yang suka berjemur di tepi sungai."],
-["zebra","Hewan","Kuda liar Afrika berloreng hitam putih."],
-["koala","Hewan","Pemakan daun eukaliptus yang tidur hampir seharian."],
-["tikus","Hewan","Pengerat kecil yang suka mencuri keju."],
-["katak","Hewan","Melompat dan berkoak di sawah saat hujan."],
-["bebek","Hewan","Unggas berkaki selaput yang berbunyi kwek."],
-["angsa","Hewan","Unggas berleher panjang dan anggun di danau."],
-["semut","Hewan","Serangga kecil yang berbaris mengangkut remah gula."],
-["lebah","Hewan","Serangga penghasil madu."],
-["domba","Hewan","Hewan berbulu wol yang mengembik."],
-["singa","Hewan","Raja hutan berumbai surai."],
-["panda","Hewan","Beruang hitam putih pemakan bambu."],
-["gajah","Hewan","Hewan darat terbesar, berbelalai."],
-["kepik","Hewan","Serangga mungil merah berbintik hitam."],
-["bakso","Makanan","Bola daging berkuah yang dijual dengan gerobak."],
-["rujak","Makanan","Buah segar dengan bumbu gula merah pedas."],
-["tempe","Makanan","Olahan kedelai fermentasi khas Indonesia."],
-["bubur","Makanan","Nasi lembek yang sering jadi menu sarapan."],
-["jeruk","Makanan","Buah bulat segar dan kaya vitamin C."],
-["salak","Makanan","Buah berkulit bersisik dengan rasa manis sepat."],
-["nanas","Makanan","Buah bermahkota daun runcing dan berkulit berduri."],
-["cabai","Makanan","Bumbu kecil yang membuat lidah terbakar."],
-["garam","Makanan","Butiran putih penentu rasa asin."],
-["gulai","Makanan","Masakan bersantan kuning khas Padang."],
-["kursi","Benda","Tempat duduk berkaki empat."],
-["pintu","Benda","Dibuka agar orang bisa masuk rumah."],
-["kasur","Benda","Alas empuk untuk tidur."],
-["bantal","Benda","Disandari kepala saat tidur."],
-["garpu","Benda","Alat makan bergigi untuk menusuk."],
-["gelas","Benda","Wadah kaca untuk minum."],
-["panci","Benda","Wadah dapur untuk merebus air."],
-["ember","Benda","Wadah penimba air berpegangan."],
-["radio","Benda","Alat penyiar lagu dan berita lewat gelombang."],
-["lampu","Benda","Menerangi ruangan saat gelap."],
-["kunci","Benda","Dimasukkan ke lubang untuk membuka gembok."],
-["bukit","Alam","Dataran tinggi yang lebih kecil dari gunung."],
-["hutan","Alam","Kawasan lebat penuh pepohonan."],
-["gurun","Alam","Hamparan pasir yang panas dan kering."],
-["angin","Alam","Udara bergerak yang menerbangkan layang-layang."],
-["hujan","Alam","Air yang jatuh dari awan."],
-["petir","Alam","Kilat menyambar, disusul gemuruh."],
-["badai","Alam","Angin kencang disertai hujan lebat."],
-["pulau","Alam","Daratan yang dikelilingi lautan."],
-["bulan","Alam","Terang di langit malam, mengelilingi bumi."],
-["tanah","Alam","Tempat tumbuhnya tanaman."],
-["pasir","Alam","Butiran halus di pantai."],
-["danau","Alam","Perairan luas yang dikelilingi daratan."],
-["pasar","Tempat","Tempat jual beli dan tawar-menawar."],
-["rumah","Tempat","Tempat tinggal bersama keluarga."],
-["mimpi","Umum","Muncul saat tidur, kadang indah kadang seram."],
-["cinta","Perasaan","Rasa sayang yang mendalam."],
-["sedih","Perasaan","Perasaan saat air mata menetes."],
-["marah","Perasaan","Perasaan saat emosi meluap."],
-["lelah","Perasaan","Rasa capek setelah bekerja keras."],
-["ramah","Sifat","Murah senyum dan suka menyapa."],
-["makan","Kegiatan","Mengunyah dan menelan hidangan."],
-["minum","Kegiatan","Menenggak air saat haus."],
-["tidur","Kegiatan","Memejamkan mata di malam hari."],
-["masak","Kegiatan","Mengolah bahan jadi hidangan di dapur."],
-["mandi","Kegiatan","Menyiram badan dengan air dan sabun."],
-["tulis","Kegiatan","Menggoreskan pena di atas kertas."]];
-const K=["qwertyuiop","asdfghjkl","⏎zxcvbnm⌫"],V={x:1,a:2,t:3};
-let S,w,cat,clue,old,r,cur,over,busy,hint,hist;
-try{S=JSON.parse(localStorage.tk)}catch{}
-S=S||{s:0,k:0,b:0};
-function stat(){sc.textContent=S.s;kk.textContent=S.k;bb.textContent=S.b;try{localStorage.tk=JSON.stringify(S)}catch{}}
-function neu(){
- if(!over&&r>0)S.k=0;
- let q;do q=Q[Math.random()*Q.length|0];while(q[0]==old);
- [w,cat,clue]=q;old=w;r=0;cur="";over=busy=hint=0;hist=[];
- g.innerHTML=`<div class=r>${"<i></i>".repeat(5)}</div>`.repeat(6);
- kb.innerHTML=K.map(x=>`<div>${[...x].map(c=>`<button data-k=${c}${c>"z"?" class=w":""}>${c}</button>`).join("")}</div>`).join("");
- tm.textContent="Tema: "+cat;ms.textContent="";
- hb.disabled=0;hb.textContent="💡 Petunjuk (−20 poin)";sb.hidden=1;nb.textContent="Kata baru";stat()
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), MIN=60000, DAY=86400000, KEY='taskmate.v1', steps=[{m:10080,l:'7 hari'},{m:4320,l:'3 hari'},{m:1440,l:'24 jam'},{m:360,l:'6 jam'},{m:60,l:'1 jam'},{m:15,l:'15 menit'},{m:0,l:'Saat deadline'}], defaults=()=>({tasks:[],history:[],schedule:steps.map(x=>x.m),overdue:true});
+let state=defaults(), filter='all', editing=null, view='home', toastTimer, canStore=true;
+try{const raw=localStorage.getItem(KEY);if(raw)state=validate(JSON.parse(raw));}catch(e){canStore=false}
+function validate(v){if(!v||!Array.isArray(v.tasks))throw Error('Data tidak valid');let ids=new Set();let tasks=v.tasks.map(t=>{if(!t||typeof t.name!=='string'||!t.name.trim()||!Number.isFinite(t.deadline)||!Number.isFinite(new Date(t.deadline).getTime())||typeof t.format!=='string'||typeof t.place!=='string')throw Error('Tugas tidak valid');const id=typeof t.id==='string'&&!ids.has(t.id)?t.id:uid();ids.add(id);return {id,name:t.name.slice(0,180),category:String(t.category||'').slice(0,100),priority:['low','normal','high'].includes(t.priority)?t.priority:'normal',deadline:t.deadline,format:t.format.slice(0,120),place:t.place.slice(0,240),link:safeLink(t.link),notes:String(t.notes||'').slice(0,1500),reminder:t.reminder!==false,done:!!t.done,created:Number.isFinite(t.created)?t.created:Date.now(),last:Array.isArray(t.last)?t.last.filter(x=>Number.isFinite(x)):[],lateDay:Number.isFinite(t.lateDay)?t.lateDay:0}});return {tasks,schedule:Array.isArray(v.schedule)?steps.map(x=>x.m).filter(x=>v.schedule.includes(x)):steps.map(x=>x.m),overdue:v.overdue!==false,history:Array.isArray(v.history)?v.history.filter(x=>x&&typeof x.name==='string'&&typeof x.message==='string'&&Number.isFinite(x.time)&&Number.isFinite(new Date(x.time).getTime())).slice(0,100):[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canStore=true}catch(e){canStore=false; toast('Penyimpanan browser tidak tersedia. Unduh cadangan agar data aman.');}}
+function uid(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeLink(v){try{let u=new URL(String(v||''));return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function fmt(ms){return new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short'}).format(new Date(ms))}
+function local(ms){const d=new Date(ms);return new Date(ms-d.getTimezoneOffset()*MIN).toISOString().slice(0,16)}
+function duration(ms){let n=Math.max(0,Math.ceil(ms/MIN));if(n>=1440)return Math.floor(n/1440)+' hari'+(Math.floor(n%1440/60)?' '+Math.floor(n%1440/60)+' jam':'');if(n>=60)return Math.floor(n/60)+' jam'+(n%60?' '+n%60+' mnt':'');return n+' menit'}
+function status(t){if(t.done)return 'done';let d=t.deadline-Date.now();return d<=0?'late':d<=DAY?'urgent':'active'}
+function label(t){if(t.done)return 'Selesai';let d=t.deadline-Date.now();return d<=0?'Lewat '+duration(-d):'Dalam '+duration(d)}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),5000)}
+function renderHome(){const all=state.tasks, active=all.filter(t=>!t.done), done=all.length-active.length, late=active.filter(t=>status(t)==='late').length, soon=active.filter(t=>status(t)==='urgent').length;$('total').textContent=all.length;$('soon').textContent=soon;$('late').textContent=late;$('done').textContent=done;$('progress').style.width=(all.length?done/all.length*100:0)+'%';$('navCount').textContent=soon+late?'· '+(soon+late):'';$('taskCount').textContent=all.length+' tugas tersimpan · '+active.length+' belum selesai';$('today').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+$('homeNotice').innerHTML=!canStore?'<div class="notice"><div><strong>Penyimpanan lokal tidak tersedia</strong><p>Data hanya tersimpan selama halaman ini dibuka. Unduh cadangan di Pengaturan.</p></div></div>':late+soon?'<div class="notice"><span style="font-size:22px">◷</span><div><strong>'+ (late?late+' tugas terlambat':soon+' tugas mendekati deadline')+'</strong><p>Periksa jadwal pengumpulan dan selesaikan tugas prioritas.</p></div><button class="btn small" data-action="reminders">Lihat pengingat</button></div>':'';
+const query=$('search').value.trim().toLowerCase(), list=all.filter(t=>{let s=status(t);return (filter==='all'||filter==='active'&&!t.done||filter==='soon'&&s==='urgent'||filter==='late'&&s==='late'||filter==='done'&&t.done)&&(!query||[t.name,t.category,t.format,t.place,t.notes].join(' ').toLowerCase().includes(query))});
+const order={high:0,normal:1,low:2};list.sort((a,b)=>Number(a.done)-Number(b.done)||($('sort').value==='new'?b.created-a.created:$('sort').value==='priority'?order[a.priority]-order[b.priority]||a.deadline-b.deadline:a.deadline-b.deadline));
+$('taskList').innerHTML=list.length?list.map(t=>'<article class="task '+status(t)+'"><div class="task-top"><div style="min-width:0"><span class="tag">'+esc(t.category||'Umum')+'</span> <span class="tag">'+({high:'Prioritas tinggi',normal:'Prioritas normal',low:'Prioritas rendah'}[t.priority])+'</span><h3>'+esc(t.name)+'</h3></div><span class="time">'+label(t)+'</span></div><div class="deadline">◷ '+fmt(t.deadline)+' · '+(t.reminder?'Pengingat aktif':'Pengingat mati')+'</div><div class="details"><div class="detail"><small>Bentuk tugas</small>'+esc(t.format)+'</div><div class="detail"><small>Tempat pengumpulan</small>'+esc(t.place)+(t.link?'<br><a href="'+esc(t.link)+'" target="_blank" rel="noopener noreferrer">Buka tautan ↗</a>':'')+'</div></div>'+(t.notes?'<p class="notes">'+esc(t.notes)+'</p>':'')+'<div class="task-actions"><button class="btn small '+(t.done?'':'primary')+'" data-action="toggle" data-id="'+esc(t.id)+'">'+(t.done?'↶ Belum selesai':'✓ Tandai selesai')+'</button><button class="btn small" data-action="edit" data-id="'+esc(t.id)+'">Ubah</button><button class="btn small danger" data-action="delete" data-id="'+esc(t.id)+'">Hapus</button></div></article>').join(''):'<div class="empty"><div class="empty-symbol" aria-hidden="true">✓</div><h3>'+(all.length?'Tidak ada tugas yang cocok':'Mulai dengan tugas pertamamu')+'</h3><p>'+(all.length?'Coba filter lain atau cari kata kunci berbeda.':'Catat tugas, deadline, format, dan tempat pengumpulannya. TaskMate akan membantu mengingatkanmu.')+'</p><button class="btn primary" data-action="'+(all.length?'reset':'add')+'">'+(all.length?'Tampilkan semua':'＋ Tambah tugas')+'</button></div>';
 }
-function paint(){[...g.children[r].children].forEach((t,i)=>{let l=cur[i]||"";if(t.textContent!=l){t.textContent=l;t.className=l?"p":""}})}
-function key(k){
- if(over||busy)return;
- if(k=="⏎")return send();
- ms.textContent="";cur=k=="⌫"?cur.slice(0,-1):cur.length<5?cur+k:cur;paint()
-}
-function send(){
- let row=g.children[r];
- if(cur.length<5){ms.textContent="Butuh 5 huruf.";row.classList.remove("s");void row.offsetWidth;row.classList.add("s");return}
- busy=1;
- let R=Array(5).fill("x"),p=[...w];
- [...cur].forEach((l,i)=>{if(l==w[i]){R[i]="t";p[i]=0}});
- [...cur].forEach((l,i)=>{if(R[i]=="x"&&p.includes(l)){R[i]="a";p[p.indexOf(l)]=0}});
- hist.push(R.map(x=>({t:"🟩",a:"🟨",x:"⬛"})[x]).join(""));
- [...row.children].forEach((t,i)=>{t.style.animationDelay=i*.25+"s";t.classList.add("f");setTimeout(()=>t.classList.add(R[i]),i*250+250)});
- setTimeout(()=>{
-  [...cur].forEach((l,i)=>{let b=kb.querySelector(`[data-k=${l}]`);if((V[b.dataset.s]||0)<V[R[i]])b.dataset.s=R[i]});
-  let n=r+1;
-  if(cur==w){
-   over=1;let pts=Math.max(10,50+(6-n)*30-hint*20+S.k*10);
-   S.s+=pts;S.k++;S.b=Math.max(S.b,S.k);ms.textContent=`Benar! +${pts} poin`;
-   [...row.children].forEach((t,i)=>{t.style.animationDelay=i*.1+"s";t.classList.add("v")})
-  }else if(n==6){over=1;S.k=0;ms.textContent="Kata yang dicari: "+w.toUpperCase()}
-  else{r++;cur=""}
-  if(over){sb.hidden=0;hb.disabled=1;nb.textContent="Main lagi"}
-  stat();busy=0
- },1500)
-}
-kb.onclick=e=>e.target.dataset.k&&key(e.target.dataset.k);
-document.onkeydown=e=>{
- if(e.ctrlKey||e.metaKey||e.altKey)return;
- let k=e.key;
- if(k=="Enter")k="⏎";else if(k=="Backspace")k="⌫";else if(/^[a-z]$/i.test(k))k=k.toLowerCase();else return;
- e.preventDefault();key(k)
-};
-hb.onclick=()=>{if(over||hint)return;hint=1;tm.textContent=`Tema: ${cat}\n💡 ${clue}`;hb.disabled=1};
-nb.onclick=neu;
-sb.onclick=()=>{
- let t=`Tebak Kata ${cur==w?hist.length:"X"}/6\n`+hist.join("\n");
- (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ms.textContent="Hasil disalin!").catch(()=>ms.textContent=t.replace(/\n/g," "))
-};
-neu()
+function activeSteps(){return steps.filter(x=>state.schedule.includes(x.m))}
+function renderReminders(){let active=state.tasks.filter(t=>!t.done&&t.reminder).sort((a,b)=>a.deadline-b.deadline);$('scheduleText').textContent=activeSteps().map(x=>x.l).join(' · ')||'Pengingat sebelum deadline dinonaktifkan.';$('upcoming').innerHTML=active.length?active.map(t=>{const future=activeSteps().map(s=>({time:t.deadline-s.m*MIN,label:s.l})).filter(s=>s.time>Date.now()).sort((a,b)=>a.time-b.time)[0];let next=future?'Berikutnya: '+fmt(future.time)+' ('+future.label+')':t.deadline<=Date.now()&&state.overdue?'Berikutnya: '+fmt(Math.max(t.deadline,t.lateDay||Date.now())+DAY):'Tidak ada alarm berikutnya';return '<div class="reminder-row"><div><strong>'+esc(t.name)+'</strong><br><small>'+next+'</small></div><button class="btn small" data-action="edit" data-id="'+esc(t.id)+'">Lihat</button></div>'}).join(''):'<p class="subtle">Belum ada tugas aktif dengan pengingat.</p>';$('history').innerHTML=state.history.length?state.history.map(h=>'<article><strong>'+esc(h.name)+'</strong><br>'+esc(h.message)+'<br><small>'+fmt(h.time)+'</small></article>').join(''):'<div class="panel subtle">Riwayat pengingat masih kosong.</div>'}
+function renderSettings(){let permission=typeof Notification==='undefined'?'Tidak didukung':Notification.permission==='granted'?'Diizinkan':Notification.permission==='denied'?'Diblokir':'Belum diizinkan';$('notificationStatus').textContent='Status browser: '+permission;$('checks').innerHTML=steps.map(s=>'<label class="check"><input type="checkbox" data-step="'+s.m+'" '+(state.schedule.includes(s.m)?'checked':'')+'> '+s.l+(s.m?' sebelum deadline':'')+'</label>').join('');$('overdueRepeat').checked=state.overdue}
+function render(){renderHome();renderReminders();renderSettings()}
+function go(v){view=v;document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);document.querySelectorAll('[data-view]').forEach(x=>{x.classList.toggle('active',x.dataset.view===v);if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});$('pageTitle').textContent={home:'Beranda tugas',reminders:'Pengingat',settings:'Pengaturan'}[v];window.scrollTo(0,0);render()}
+function openTask(t){editing=t?.id??null;$('taskForm').reset();$('dialogTitle').textContent=t?'Ubah tugas':'Tambah tugas';['name','category','format','place','link','notes'].forEach(k=>$(k).value=t?.[k]||'');$('priority').value=t?.priority||'normal';$('deadline').value=local(t?.deadline??(Date.now()+DAY));$('taskReminder').checked=t?.reminder!==false;$('taskDialog').showModal();$('name').focus()}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim(),format=$('format').value.trim(),place=$('place').value.trim(),deadline=new Date($('deadline').value).getTime(),link=$('link').value.trim();if(!name||!format||!place||!Number.isFinite(deadline)){toast('Lengkapi semua kolom wajib.');return}if(link&&!safeLink(link)){toast('Gunakan tautan http atau https.');return}let old=state.tasks.find(t=>t.id===editing),t={id:old?.id||uid(),name,format,place,deadline,link:safeLink(link),category:$('category').value.trim(),priority:$('priority').value,notes:$('notes').value.trim(),reminder:$('taskReminder').checked,created:old?.created||Date.now(),done:old?.done||false,last:old?.deadline===deadline?old.last:[],lateDay:old?.deadline===deadline?old.lateDay:0};if(old)state.tasks=state.tasks.map(x=>x.id===old.id?t:x);else state.tasks.push(t);save();$('taskDialog').close();go('home');filter='all';$('search').value='';syncFilter();render();toast(old?'Tugas berhasil diperbarui.':'Tugas berhasil disimpan.');checkReminders()});
+function syncFilter(){document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter))}
+$('addTop').onclick=()=>openTask();$('closeDialog').onclick=$('cancelDialog').onclick=()=>$('taskDialog').close();$('search').oninput=renderHome;$('sort').onchange=renderHome;
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.view)go(b.dataset.view);if(b.dataset.filter){filter=b.dataset.filter;syncFilter();renderHome()}let t=state.tasks.find(t=>t.id===b.dataset.id);switch(b.dataset.action){case'add':openTask();break;case'reminders':go('reminders');break;case'reset':filter='all';$('search').value='';syncFilter();renderHome();break;case'edit':if(t)openTask(t);break;case'toggle':if(t){t.done=!t.done;save();render();toast(t.done?'Hebat! Tugas selesai.':'Tugas kembali aktif.');checkReminders()}break;case'delete':if(t&&confirm('Hapus tugas "'+t.name+'"?')){state.tasks=state.tasks.filter(x=>x.id!==t.id);save();render();toast('Tugas dihapus.')}break}});
+function notify(title,body){try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){new Notification(title,{body,tag:'taskmate-'+title});return true}}catch{}return false}
+function checkReminders(){const now=Date.now();let changed=false, count=0, latest='';state.tasks.forEach(t=>{if(t.done||!t.reminder)return;let due=activeSteps().filter(s=>now>=t.deadline-s.m*MIN&&!t.last.includes(s.m));let message='';if(due.length){let nearest=due[due.length-1];t.last.push(...due.map(s=>s.m));message=now>=t.deadline?'Deadline telah tiba / terlewat.':nearest.l+' sebelum deadline · tersisa '+duration(t.deadline-now)+'.';if(now>=t.deadline)t.lateDay=now;changed=true}else if(state.overdue&&now>=t.deadline+DAY&&now-(t.lateDay||t.deadline)>=DAY){message='Tugas terlambat '+duration(now-t.deadline)+'.';t.lateDay=now;changed=true}if(message){state.history.unshift({name:t.name,message,time:now});notify(t.name,message+' Pengumpulan: '+t.place);latest=t.name+': '+message;count++}});if(changed){state.history=state.history.slice(0,100);save();toast(count>1?count+' pengingat tugas baru. Lihat Pengingat.':latest);renderReminders()}renderHome()}
+$('enableNotification').onclick=async()=>{try{if(typeof Notification==='undefined')throw Error();const result=await Notification.requestPermission();renderSettings();toast(result==='granted'?'Notifikasi perangkat diaktifkan.':'Izin belum diberikan. Pengingat dalam aplikasi tetap tersedia.')}catch{toast('Notifikasi tidak didukung di sini. Gunakan aplikasi kalender.')}};
+$('testNotification').onclick=()=>{let ok=notify('TaskMate','Ini contoh notifikasi pengingat tugas.');toast(ok?'Notifikasi uji dikirim.':'Notifikasi perangkat belum tersedia; ini contoh pengingat dalam aplikasi.')};
+$('checks').onchange=e=>{if(e.target.matches('[data-step]')){state.schedule=[...$('checks').querySelectorAll('input:checked')].map(x=>Number(x.dataset.step));save();renderReminders();checkReminders();toast('Ritme pengingat disimpan.')}};
+$('overdueRepeat').onchange=e=>{state.overdue=e.target.checked;save();renderReminders();toast('Pengaturan disimpan.')};
+$('clearHistory').onclick=()=>{if(state.history.length&&confirm('Hapus semua riwayat pengingat?')){state.history=[];save();renderReminders();toast('Riwayat dihapus.')}};
+function download(name,data,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+$('backup').onclick=()=>download('taskmate-cadangan.json',JSON.stringify(state,null,2),'application/json');
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error('File terlalu besar');let data=validate(JSON.parse(await f.text()));if(confirm('Ganti semua tugas dan pengaturan dengan cadangan ini?')){state=data;save();render();checkReminders();toast('Cadangan berhasil dipulihkan.')}}catch{toast('Cadangan tidak valid atau tidak dapat dibaca.')}e.target.value=''};
+function icalText(s){return String(s).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function stamp(ms){return new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}
+function fold(line){let parts=[],part='',bytes=0;for(let c of line){let n=new TextEncoder().encode(c).length;if(bytes+n>75){parts.push(part);part=' ';bytes=1}part+=c;bytes+=n}parts.push(part);return parts.join('\r\n')}
+$('exportCalendar').onclick=()=>{let active=state.tasks.filter(t=>!t.done);if(!active.length){toast('Belum ada tugas aktif untuk diekspor.');return}let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TaskMate//ID','CALSCALE:GREGORIAN','METHOD:PUBLISH'];active.forEach(t=>{lines.push('BEGIN:VEVENT','UID:'+icalText(t.id)+'@taskmate.local','DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(t.deadline),'DTEND:'+stamp(t.deadline+MIN),'SUMMARY:'+icalText(t.name),'LOCATION:'+icalText(t.place),'DESCRIPTION:'+icalText('Bentuk: '+t.format+'\n'+t.notes+'\n'+t.link));if(t.reminder)activeSteps().forEach(s=>lines.push('BEGIN:VALARM','TRIGGER:'+(s.m?'-PT'+s.m+'M':'PT0M'),'ACTION:DISPLAY','DESCRIPTION:'+icalText('Deadline: '+t.name),'END:VALARM'));lines.push('END:VEVENT')});lines.push('END:VCALENDAR');download('taskmate-kalender.ics',lines.map(fold).join('\r\n')+'\r\n','text/calendar;charset=utf-8');toast('Kalender diunduh. Impor ke aplikasi kalender pilihanmu.')};
+render();checkReminders();setInterval(checkReminders,30000);window.addEventListener('focus',checkReminders);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+})();
 </script>
+</body>
+</html>
