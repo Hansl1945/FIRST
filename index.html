@@ -1,27 +1,68 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kuis Matematika</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pulau Kabut</title>
 <style>
-body{font:18px/1.5 Georgia,serif;background:#f1f3f8;color:#1b2233;max-width:560px;margin:auto;padding:24px}
-h1{color:#263a7a}
-button{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;text-align:left;border:2px solid #263a7a;background:#fff;border-radius:6px;cursor:pointer}
-button:focus-visible{outline:3px solid #d9962b}
-.ok{background:#263a7a;color:#fff}.no{background:#b3402a;color:#fff;border-color:#b3402a}
-.n{background:#263a7a;color:#fff;text-align:center}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:18px/1.6 Palatino,Georgia,serif;color:#e8f3f0;background:radial-gradient(circle at 50% 0,#17566a,#0a2230 70%) fixed;display:grid;place-items:center;padding:16px}
+main{width:100%;max-width:520px}
+#hud{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:16px}
+#bar{flex:1;height:10px;border-radius:5px;background:#0006;overflow:hidden}
+#hp{height:100%;background:#5fd0b4;transition:width .4s,background .4s}
+#ic{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;border:3px solid #f2b632;display:grid;place-items:center;font-size:56px;background:#0a2230;box-shadow:0 0 32px #f2b63255}
+h1{text-align:center;margin:0 0 6px;font-size:26px;color:#f2b632}
+#s{animation:f .5s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+#ms{color:#7fd6c2;font-style:italic;min-height:1.6em}
+button{display:block;width:100%;margin:8px 0;padding:12px 14px;font:inherit;text-align:left;color:inherit;background:#ffffff12;border:1px solid #7fd6c255;border-radius:10px;cursor:pointer}
+button:hover:not(:disabled),button:focus-visible{border-color:#f2b632;outline:0;background:#f2b63218}
+button:disabled{opacity:.45;cursor:default}
+@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
 </style>
-<h1>Kuis Matematika</h1><div id=a></div>
+<main><div id=hud>❤️<div id=bar><div id=hp></div></div><b id=hv></b>💰<b id=gd></b><span id=it></span></div>
+<div id=ic></div><section id=s><h1 id=ti></h1><p id=tx></p><p id=ms></p><div id=ch></div></section></main>
 <script>
-let i=0,s=0,N=10,R=(m,x)=>m+Math.floor(Math.random()*(x-m+1)),
-q=[...Array(N)].map(()=>{
- let x=R(2,12),y=R(2,12),o=R(0,2),
- c=[x+y,x-y,x*y][o];
- return[`${x} ${"+-×"[o]} ${y} = ?`,c,...new Set([c+1,c-1,c+10,c-10,c+2].sort(()=>Math.random()-.5))].slice(0,5)
-});
-function r(){
- if(i==N)return a.innerHTML=`<h2>Skor: ${s}/${N}</h2><button class=n onclick=location.reload()>Ulangi</button>`;
- let[t,...o]=q[i],c=o[0];o.sort(()=>Math.random()-.5);
- a.innerHTML=`<p>${i+1}/${N}. ${t}</p>`;
- o.forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=()=>{
-  a.querySelectorAll("button").forEach(y=>{y.disabled=1;if(y.textContent==c)y.className="ok"});
-  x==c?s++:b.className="no";
-  let n=document.createElement("button");n.className="n";n.textContent="Lanjut";n.onclick=()=>{i++;r()};a.append(n);n.focus()};a.append(b)})
-}r()
+// Adegan: id:[ikon, judul, teks, pilihan[[label, tujuan, {opsi}]]]
+// Opsi: h=nyawa, g=emas, i=item, n=item wajib, r=peluang sukses, b=item bonus, d=damage gagal, f=adegan gagal, m=pesan
+const T={
+pantai:["🏝️","Pantai Kabut","Kapalmu karam semalam. Kabut menyelimuti pulau, dan konon harta Kapten Arga terkubur di sini. Ada desa nelayan di timur, hutan lebat di utara, dan mulut gua di tebing barat.",[
+ ["Ke desa nelayan","desa"],["Masuk ke hutan","hutan"],["Menuju gua","gua"],
+ ["Periksa puing kapal","pantai",{i:"🗡️",m:"Sebilah pedang berkarat, tapi masih tajam."}]]],
+desa:["🛖","Desa Nelayan","Seorang nenek menjajakan obor dan ramuan. “Penjaga di gua tak akan mundur tanpa kunci,” bisiknya.",[
+ ["Beli obor (2 emas)","desa",{g:-2,i:"🔦"}],["Beli peta (3 emas)","desa",{g:-3,i:"🗺️"}],
+ ["Minum ramuan (2 emas)","desa",{g:-2,h:4}],["Kembali ke pantai","pantai"]]],
+hutan:["🌲","Hutan Berbisik","Akar-akar menjalar seperti jari. Di semak, seekor ular raksasa mendesis menghalangi jalan.",[
+ ["Lawan ular itu","hutan",{r:.5,b:"🗡️",g:4,f:"hutan",m:"Ular tumbang! Kamu menemukan koin di sisiknya."}],
+ ["Ikuti peta ke pohon tua","pohon",{n:"🗺️"}],["Kembali ke pantai","pantai"]]],
+pohon:["🌳","Pohon Tua","Di balik akar pohon tua, tanah tampak baru digali. Ada peti kecil terkubur.",[
+ ["Ambil isi peti","pohon",{i:"🗝️",g:3}],["Kembali ke hutan","hutan"]]],
+gua:["🕳️","Gua Gelap","Gelap pekat. Terdengar tetesan air dan dengusan berat dari dalam.",[
+ ["Masuk dengan obor","dalam",{n:"🔦"}],["Masuk sambil meraba-raba","dalam",{h:-4,m:"Kepalamu terantuk batu tajam!"}],["Kembali ke pantai","pantai"]]],
+dalam:["💎","Ruang Harta","Pintu batu raksasa dijaga patung hidup. Di lantai tergeletak kantong emas.",[
+ ["Ambil kantong emas","dalam",{g:6}],["Buka pintu dengan kunci","menang",{n:"🗝️"}],
+ ["Lawan sang penjaga","menang",{r:.25,b:"🗡️",d:6,f:"dalam",m:"Patung itu retak dan runtuh!"}],["Kembali ke pantai","pantai"]]],
+menang:["👑","Harta Kapten Arga!","Peti terbuka dan emas berkilau. Kamu menjadi legenda Pulau Kabut dengan {g} emas di tangan."],
+kalah:["💀","Ditelan Kabut","Tenagamu habis. Kabut menutup jejakmu, dan pulau kembali sunyi."]};
+let S;
+function init(){S={h:10,g:5,i:[],u:[],m:"Kamu selamat dengan 5 koin di saku."};draw("pantai")}
+function draw(k){
+ let[e,t,x,c]=T[k];
+ ic.textContent=e;ti.textContent=t;tx.textContent=x.replace("{g}",S.g);ms.textContent=S.m;
+ hp.style.width=S.h*10+"%";hp.style.background=S.h>4?"#5fd0b4":"#ff6b5e";
+ hv.textContent=S.h;gd.textContent=S.g;it.textContent=S.i.join(" ");
+ s.style.animation="none";s.offsetWidth;s.style.animation="";ch.innerHTML="";
+ (c||[["Main lagi","",{x:1}]]).forEach((a,n)=>{
+  let o=a[2]||{},d=o.n&&!S.i.includes(o.n)?"butuh "+o.n:o.g<0&&S.g+o.g<0?"emas kurang":"";
+  if(S.u.includes(k+n))return;
+  let b=document.createElement("button");b.textContent=a[0]+(d?` (${d})`:"");b.disabled=!!d;
+  b.onclick=()=>act(k,n,a);ch.append(b)})
+}
+function act(k,n,[l,to,o={}]){
+ if(o.x)return init();
+ if(o.r!=null&&Math.random()>=o.r+(S.i.includes(o.b)?.3:0)){
+  S.h-=o.d||3;S.m=`Gagal! −${o.d||3} nyawa`;to=o.f
+ }else{
+  S.h=Math.min(10,S.h+(o.h||0));S.g+=o.g||0;o.i&&S.i.push(o.i);
+  (o.g>0||o.i)&&S.u.push(k+n);
+  S.m=[o.m,o.h&&(o.h>0?"+":"")+o.h+" nyawa",o.g&&(o.g>0?"+":"")+o.g+" emas",o.i&&"Dapat "+o.i].filter(Boolean).join(" · ")
+ }
+ draw(S.h<=0?"kalah":to)
+}
+init()
 </script>
