@@ -1,68 +1,166 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pulau Kabut</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tebak Kata</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font:18px/1.6 Palatino,Georgia,serif;color:#e8f3f0;background:radial-gradient(circle at 50% 0,#17566a,#0a2230 70%) fixed;display:grid;place-items:center;padding:16px}
-main{width:100%;max-width:520px}
-#hud{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:16px}
-#bar{flex:1;height:10px;border-radius:5px;background:#0006;overflow:hidden}
-#hp{height:100%;background:#5fd0b4;transition:width .4s,background .4s}
-#ic{width:112px;height:112px;margin:0 auto 12px;border-radius:50%;border:3px solid #f2b632;display:grid;place-items:center;font-size:56px;background:#0a2230;box-shadow:0 0 32px #f2b63255}
-h1{text-align:center;margin:0 0 6px;font-size:26px;color:#f2b632}
-#s{animation:f .5s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
-#ms{color:#7fd6c2;font-style:italic;min-height:1.6em}
-button{display:block;width:100%;margin:8px 0;padding:12px 14px;font:inherit;text-align:left;color:inherit;background:#ffffff12;border:1px solid #7fd6c255;border-radius:10px;cursor:pointer}
-button:hover:not(:disabled),button:focus-visible{border-color:#f2b632;outline:0;background:#f2b63218}
-button:disabled{opacity:.45;cursor:default}
-@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
+body{margin:0;min-height:100vh;font:600 16px system-ui,"Trebuchet MS",sans-serif;color:#f3ecff;background:radial-gradient(circle at 50% -10%,#4b2278,#150a24 65%) fixed;display:flex;justify-content:center;padding:14px}
+main{width:100%;max-width:420px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h1{display:flex;gap:4px;margin:0}
+h1 i{width:34px;height:34px;font-size:20px;display:grid;place-items:center;border-radius:7px;font-style:normal;font-weight:800}
+.sc{display:flex;gap:14px;font-size:12px;line-height:1.1;opacity:.9}
+.sc b{display:block;font-size:20px}
+#tm{min-height:2.8em;font-size:14px;color:#cdb8ee;white-space:pre-line;margin-bottom:6px}
+.r{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}
+.r i{aspect-ratio:1;display:grid;place-items:center;font:800 clamp(24px,8vw,34px) system-ui;text-transform:uppercase;border:2px solid #4d3470;border-radius:8px}
+i.p{border-color:#a98bd3;animation:pp .12s}
+i.f{animation:fl .5s both}
+i.v{animation:bn .6s}
+i.t{background:#19b08a;border-color:#19b08a;color:#fff}
+i.a{background:#f2b632;border-color:#f2b632;color:#2a1240}
+i.x{background:#4a3763;border-color:#4a3763;color:#fff}
+.s{animation:sh .3s}
+@keyframes pp{50%{transform:scale(1.12)}}
+@keyframes fl{50%{transform:rotateX(90deg)}}
+@keyframes bn{40%{transform:translateY(-14px)}}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#ms{min-height:1.8em;margin:8px 0;color:#f2b632}
+#kb div{display:flex;gap:5px;justify-content:center;margin-bottom:6px}
+#kb button{flex:1;max-width:40px;height:50px;border:0;border-radius:6px;background:#6b4e92;color:#fff;font-weight:700;font-size:15px;font-family:inherit;text-transform:uppercase;cursor:pointer}
+#kb .w{max-width:58px}
+#kb [data-s=t]{background:#19b08a}
+#kb [data-s=a]{background:#f2b632;color:#2a1240}
+#kb [data-s=x]{background:#34244a;color:#8c77a8}
+.ac{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.ac button{padding:9px 14px;border-radius:20px;border:2px solid #a98bd3;background:0;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.ac button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid #f2b632}
+small{display:block;margin-top:14px;font-size:12px;color:#a893c9;font-weight:400}
+@media(prefers-reduced-motion){*{animation:none!important}}
 </style>
-<main><div id=hud>❤️<div id=bar><div id=hp></div></div><b id=hv></b>💰<b id=gd></b><span id=it></span></div>
-<div id=ic></div><section id=s><h1 id=ti></h1><p id=tx></p><p id=ms></p><div id=ch></div></section></main>
+<main>
+<header><h1><i class=t>T</i><i class=a>E</i><i class=x>B</i><i class=t>A</i><i class=a>K</i></h1>
+<div class=sc><div><b id=sc></b>Skor</div><div><b id=kk></b>Beruntun</div><div><b id=bb></b>Rekor</div></div></header>
+<div id=tm></div><div id=g></div><div id=ms></div><div id=kb></div>
+<div class=ac><button id=hb></button><button id=sb hidden>Salin hasil</button><button id=nb></button></div>
+<small>Hijau: huruf dan posisi tepat. Kuning: huruf ada, posisinya salah. Abu-abu: huruf tidak ada. Tebakan boleh berupa 5 huruf apa saja.</small>
+</main>
 <script>
-// Adegan: id:[ikon, judul, teks, pilihan[[label, tujuan, {opsi}]]]
-// Opsi: h=nyawa, g=emas, i=item, n=item wajib, r=peluang sukses, b=item bonus, d=damage gagal, f=adegan gagal, m=pesan
-const T={
-pantai:["🏝️","Pantai Kabut","Kapalmu karam semalam. Kabut menyelimuti pulau, dan konon harta Kapten Arga terkubur di sini. Ada desa nelayan di timur, hutan lebat di utara, dan mulut gua di tebing barat.",[
- ["Ke desa nelayan","desa"],["Masuk ke hutan","hutan"],["Menuju gua","gua"],
- ["Periksa puing kapal","pantai",{i:"🗡️",m:"Sebilah pedang berkarat, tapi masih tajam."}]]],
-desa:["🛖","Desa Nelayan","Seorang nenek menjajakan obor dan ramuan. “Penjaga di gua tak akan mundur tanpa kunci,” bisiknya.",[
- ["Beli obor (2 emas)","desa",{g:-2,i:"🔦"}],["Beli peta (3 emas)","desa",{g:-3,i:"🗺️"}],
- ["Minum ramuan (2 emas)","desa",{g:-2,h:4}],["Kembali ke pantai","pantai"]]],
-hutan:["🌲","Hutan Berbisik","Akar-akar menjalar seperti jari. Di semak, seekor ular raksasa mendesis menghalangi jalan.",[
- ["Lawan ular itu","hutan",{r:.5,b:"🗡️",g:4,f:"hutan",m:"Ular tumbang! Kamu menemukan koin di sisiknya."}],
- ["Ikuti peta ke pohon tua","pohon",{n:"🗺️"}],["Kembali ke pantai","pantai"]]],
-pohon:["🌳","Pohon Tua","Di balik akar pohon tua, tanah tampak baru digali. Ada peti kecil terkubur.",[
- ["Ambil isi peti","pohon",{i:"🗝️",g:3}],["Kembali ke hutan","hutan"]]],
-gua:["🕳️","Gua Gelap","Gelap pekat. Terdengar tetesan air dan dengusan berat dari dalam.",[
- ["Masuk dengan obor","dalam",{n:"🔦"}],["Masuk sambil meraba-raba","dalam",{h:-4,m:"Kepalamu terantuk batu tajam!"}],["Kembali ke pantai","pantai"]]],
-dalam:["💎","Ruang Harta","Pintu batu raksasa dijaga patung hidup. Di lantai tergeletak kantong emas.",[
- ["Ambil kantong emas","dalam",{g:6}],["Buka pintu dengan kunci","menang",{n:"🗝️"}],
- ["Lawan sang penjaga","menang",{r:.25,b:"🗡️",d:6,f:"dalam",m:"Patung itu retak dan runtuh!"}],["Kembali ke pantai","pantai"]]],
-menang:["👑","Harta Kapten Arga!","Peti terbuka dan emas berkilau. Kamu menjadi legenda Pulau Kabut dengan {g} emas di tangan."],
-kalah:["💀","Ditelan Kabut","Tenagamu habis. Kabut menutup jejakmu, dan pulau kembali sunyi."]};
-let S;
-function init(){S={h:10,g:5,i:[],u:[],m:"Kamu selamat dengan 5 koin di saku."};draw("pantai")}
-function draw(k){
- let[e,t,x,c]=T[k];
- ic.textContent=e;ti.textContent=t;tx.textContent=x.replace("{g}",S.g);ms.textContent=S.m;
- hp.style.width=S.h*10+"%";hp.style.background=S.h>4?"#5fd0b4":"#ff6b5e";
- hv.textContent=S.h;gd.textContent=S.g;it.textContent=S.i.join(" ");
- s.style.animation="none";s.offsetWidth;s.style.animation="";ch.innerHTML="";
- (c||[["Main lagi","",{x:1}]]).forEach((a,n)=>{
-  let o=a[2]||{},d=o.n&&!S.i.includes(o.n)?"butuh "+o.n:o.g<0&&S.g+o.g<0?"emas kurang":"";
-  if(S.u.includes(k+n))return;
-  let b=document.createElement("button");b.textContent=a[0]+(d?` (${d})`:"");b.disabled=!!d;
-  b.onclick=()=>act(k,n,a);ch.append(b)})
+// [kata, tema, petunjuk]
+const Q=[
+["buaya","Hewan","Reptil bergigi tajam yang suka berjemur di tepi sungai."],
+["zebra","Hewan","Kuda liar Afrika berloreng hitam putih."],
+["koala","Hewan","Pemakan daun eukaliptus yang tidur hampir seharian."],
+["tikus","Hewan","Pengerat kecil yang suka mencuri keju."],
+["katak","Hewan","Melompat dan berkoak di sawah saat hujan."],
+["bebek","Hewan","Unggas berkaki selaput yang berbunyi kwek."],
+["angsa","Hewan","Unggas berleher panjang dan anggun di danau."],
+["semut","Hewan","Serangga kecil yang berbaris mengangkut remah gula."],
+["lebah","Hewan","Serangga penghasil madu."],
+["domba","Hewan","Hewan berbulu wol yang mengembik."],
+["singa","Hewan","Raja hutan berumbai surai."],
+["panda","Hewan","Beruang hitam putih pemakan bambu."],
+["gajah","Hewan","Hewan darat terbesar, berbelalai."],
+["kepik","Hewan","Serangga mungil merah berbintik hitam."],
+["bakso","Makanan","Bola daging berkuah yang dijual dengan gerobak."],
+["rujak","Makanan","Buah segar dengan bumbu gula merah pedas."],
+["tempe","Makanan","Olahan kedelai fermentasi khas Indonesia."],
+["bubur","Makanan","Nasi lembek yang sering jadi menu sarapan."],
+["jeruk","Makanan","Buah bulat segar dan kaya vitamin C."],
+["salak","Makanan","Buah berkulit bersisik dengan rasa manis sepat."],
+["nanas","Makanan","Buah bermahkota daun runcing dan berkulit berduri."],
+["cabai","Makanan","Bumbu kecil yang membuat lidah terbakar."],
+["garam","Makanan","Butiran putih penentu rasa asin."],
+["gulai","Makanan","Masakan bersantan kuning khas Padang."],
+["kursi","Benda","Tempat duduk berkaki empat."],
+["pintu","Benda","Dibuka agar orang bisa masuk rumah."],
+["kasur","Benda","Alas empuk untuk tidur."],
+["bantal","Benda","Disandari kepala saat tidur."],
+["garpu","Benda","Alat makan bergigi untuk menusuk."],
+["gelas","Benda","Wadah kaca untuk minum."],
+["panci","Benda","Wadah dapur untuk merebus air."],
+["ember","Benda","Wadah penimba air berpegangan."],
+["radio","Benda","Alat penyiar lagu dan berita lewat gelombang."],
+["lampu","Benda","Menerangi ruangan saat gelap."],
+["kunci","Benda","Dimasukkan ke lubang untuk membuka gembok."],
+["bukit","Alam","Dataran tinggi yang lebih kecil dari gunung."],
+["hutan","Alam","Kawasan lebat penuh pepohonan."],
+["gurun","Alam","Hamparan pasir yang panas dan kering."],
+["angin","Alam","Udara bergerak yang menerbangkan layang-layang."],
+["hujan","Alam","Air yang jatuh dari awan."],
+["petir","Alam","Kilat menyambar, disusul gemuruh."],
+["badai","Alam","Angin kencang disertai hujan lebat."],
+["pulau","Alam","Daratan yang dikelilingi lautan."],
+["bulan","Alam","Terang di langit malam, mengelilingi bumi."],
+["tanah","Alam","Tempat tumbuhnya tanaman."],
+["pasir","Alam","Butiran halus di pantai."],
+["danau","Alam","Perairan luas yang dikelilingi daratan."],
+["pasar","Tempat","Tempat jual beli dan tawar-menawar."],
+["rumah","Tempat","Tempat tinggal bersama keluarga."],
+["mimpi","Umum","Muncul saat tidur, kadang indah kadang seram."],
+["cinta","Perasaan","Rasa sayang yang mendalam."],
+["sedih","Perasaan","Perasaan saat air mata menetes."],
+["marah","Perasaan","Perasaan saat emosi meluap."],
+["lelah","Perasaan","Rasa capek setelah bekerja keras."],
+["ramah","Sifat","Murah senyum dan suka menyapa."],
+["makan","Kegiatan","Mengunyah dan menelan hidangan."],
+["minum","Kegiatan","Menenggak air saat haus."],
+["tidur","Kegiatan","Memejamkan mata di malam hari."],
+["masak","Kegiatan","Mengolah bahan jadi hidangan di dapur."],
+["mandi","Kegiatan","Menyiram badan dengan air dan sabun."],
+["tulis","Kegiatan","Menggoreskan pena di atas kertas."]];
+const K=["qwertyuiop","asdfghjkl","⏎zxcvbnm⌫"],V={x:1,a:2,t:3};
+let S,w,cat,clue,old,r,cur,over,busy,hint,hist;
+try{S=JSON.parse(localStorage.tk)}catch{}
+S=S||{s:0,k:0,b:0};
+function stat(){sc.textContent=S.s;kk.textContent=S.k;bb.textContent=S.b;try{localStorage.tk=JSON.stringify(S)}catch{}}
+function neu(){
+ if(!over&&r>0)S.k=0;
+ let q;do q=Q[Math.random()*Q.length|0];while(q[0]==old);
+ [w,cat,clue]=q;old=w;r=0;cur="";over=busy=hint=0;hist=[];
+ g.innerHTML=`<div class=r>${"<i></i>".repeat(5)}</div>`.repeat(6);
+ kb.innerHTML=K.map(x=>`<div>${[...x].map(c=>`<button data-k=${c}${c>"z"?" class=w":""}>${c}</button>`).join("")}</div>`).join("");
+ tm.textContent="Tema: "+cat;ms.textContent="";
+ hb.disabled=0;hb.textContent="💡 Petunjuk (−20 poin)";sb.hidden=1;nb.textContent="Kata baru";stat()
 }
-function act(k,n,[l,to,o={}]){
- if(o.x)return init();
- if(o.r!=null&&Math.random()>=o.r+(S.i.includes(o.b)?.3:0)){
-  S.h-=o.d||3;S.m=`Gagal! −${o.d||3} nyawa`;to=o.f
- }else{
-  S.h=Math.min(10,S.h+(o.h||0));S.g+=o.g||0;o.i&&S.i.push(o.i);
-  (o.g>0||o.i)&&S.u.push(k+n);
-  S.m=[o.m,o.h&&(o.h>0?"+":"")+o.h+" nyawa",o.g&&(o.g>0?"+":"")+o.g+" emas",o.i&&"Dapat "+o.i].filter(Boolean).join(" · ")
- }
- draw(S.h<=0?"kalah":to)
+function paint(){[...g.children[r].children].forEach((t,i)=>{let l=cur[i]||"";if(t.textContent!=l){t.textContent=l;t.className=l?"p":""}})}
+function key(k){
+ if(over||busy)return;
+ if(k=="⏎")return send();
+ ms.textContent="";cur=k=="⌫"?cur.slice(0,-1):cur.length<5?cur+k:cur;paint()
 }
-init()
+function send(){
+ let row=g.children[r];
+ if(cur.length<5){ms.textContent="Butuh 5 huruf.";row.classList.remove("s");void row.offsetWidth;row.classList.add("s");return}
+ busy=1;
+ let R=Array(5).fill("x"),p=[...w];
+ [...cur].forEach((l,i)=>{if(l==w[i]){R[i]="t";p[i]=0}});
+ [...cur].forEach((l,i)=>{if(R[i]=="x"&&p.includes(l)){R[i]="a";p[p.indexOf(l)]=0}});
+ hist.push(R.map(x=>({t:"🟩",a:"🟨",x:"⬛"})[x]).join(""));
+ [...row.children].forEach((t,i)=>{t.style.animationDelay=i*.25+"s";t.classList.add("f");setTimeout(()=>t.classList.add(R[i]),i*250+250)});
+ setTimeout(()=>{
+  [...cur].forEach((l,i)=>{let b=kb.querySelector(`[data-k=${l}]`);if((V[b.dataset.s]||0)<V[R[i]])b.dataset.s=R[i]});
+  let n=r+1;
+  if(cur==w){
+   over=1;let pts=Math.max(10,50+(6-n)*30-hint*20+S.k*10);
+   S.s+=pts;S.k++;S.b=Math.max(S.b,S.k);ms.textContent=`Benar! +${pts} poin`;
+   [...row.children].forEach((t,i)=>{t.style.animationDelay=i*.1+"s";t.classList.add("v")})
+  }else if(n==6){over=1;S.k=0;ms.textContent="Kata yang dicari: "+w.toUpperCase()}
+  else{r++;cur=""}
+  if(over){sb.hidden=0;hb.disabled=1;nb.textContent="Main lagi"}
+  stat();busy=0
+ },1500)
+}
+kb.onclick=e=>e.target.dataset.k&&key(e.target.dataset.k);
+document.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ let k=e.key;
+ if(k=="Enter")k="⏎";else if(k=="Backspace")k="⌫";else if(/^[a-z]$/i.test(k))k=k.toLowerCase();else return;
+ e.preventDefault();key(k)
+};
+hb.onclick=()=>{if(over||hint)return;hint=1;tm.textContent=`Tema: ${cat}\n💡 ${clue}`;hb.disabled=1};
+nb.onclick=neu;
+sb.onclick=()=>{
+ let t=`Tebak Kata ${cur==w?hist.length:"X"}/6\n`+hist.join("\n");
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ms.textContent="Hasil disalin!").catch(()=>ms.textContent=t.replace(/\n/g," "))
+};
+neu()
 </script>
