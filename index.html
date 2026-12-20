@@ -1,37 +1,24 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kuis Juz 30</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kuis Matematika</title>
 <style>
-body{font:18px/1.5 Georgia,serif;background:#eef3f0;color:#14231d;max-width:560px;margin:auto;padding:24px}
-h1{color:#0f4c3a}
-button{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;text-align:left;border:2px solid #0f4c3a;background:#fff;border-radius:6px;cursor:pointer}
-button:focus-visible{outline:3px solid #c58b1a}
-.ok{background:#0f4c3a;color:#fff}.no{background:#b3402a;color:#fff;border-color:#b3402a}
-.n{background:#0f4c3a;color:#fff;text-align:center}
+body{font:18px/1.5 Georgia,serif;background:#f1f3f8;color:#1b2233;max-width:560px;margin:auto;padding:24px}
+h1{color:#263a7a}
+button{display:block;width:100%;margin:8px 0;padding:12px;font:inherit;text-align:left;border:2px solid #263a7a;background:#fff;border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid #d9962b}
+.ok{background:#263a7a;color:#fff}.no{background:#b3402a;color:#fff;border-color:#b3402a}
+.n{background:#263a7a;color:#fff;text-align:center}
 </style>
-<h1>Kuis Juz 30</h1><div id=a></div>
+<h1>Kuis Matematika</h1><div id=a></div>
 <script>
-// Format: [pertanyaan, jawaban benar, salah1, salah2, salah3]
-let i=0,s=0,q=[
-["Surat pertama dalam Juz 30 adalah...","An-Naba'","Al-Fatihah","Al-Baqarah","At-Takwir"],
-["Berapa jumlah surat dalam Juz 30?","37","30","40","114"],
-["Surat Al-Ikhlas terdiri dari berapa ayat?","4","3","5","6"],
-["Surat yang mengisahkan pasukan bergajah di bawah pimpinan Abrahah adalah...","Al-Fil","Al-Lahab","Quraisy","Al-Humazah"],
-["Surat yang turun terkait Fathu Makkah (penaklukan Mekah) adalah...","An-Nasr","Al-Kausar","Al-Kafirun","Al-Ma'un"],
-["Surat Al-Lahab ditujukan kepada...","Abu Lahab","Abu Jahal","Abu Thalib","Abu Sufyan"],
-["Surat yang disebut setara sepertiga Al-Qur'an adalah...","Al-Ikhlas","Al-Falaq","Al-Kafirun","An-Nas"],
-["Surat Al-Falaq dan An-Nas disebut juga...","Al-Mu'awwidzatain","Al-Zahrawain","Al-Musabbihat","As-Sab'ul Matsani"],
-["Menurut Surat Al-Ma'un, pendusta agama adalah orang yang menghardik...","Anak yatim","Tetangga","Musafir","Pengemis"],
-["Surat yang diawali dengan celaan bagi pengumpat dan pencela adalah...","Al-Humazah","Al-'Asr","At-Takatsur","Al-Lahab"],
-["Surat Quraisy menyebut perjalanan dagang pada musim...","Dingin dan panas","Hujan dan kemarau","Semi dan gugur","Haji dan umrah"],
-["Arti ayat terakhir Al-Kafirun adalah...","Untukmu agamamu, untukku agamaku","Aku tidak menyembah apa yang kamu sembah","Katakanlah, wahai orang-orang kafir","Kamu bukan penyembah Tuhanku"],
-["Surat yang menggambarkan bumi diguncang dengan dahsyat adalah...","Az-Zalzalah","Al-Qari'ah","Al-'Adiyat","At-Takatsur"],
-["Wahyu pertama (Al-'Alaq ayat 1) diawali dengan kata...","Iqra'","Qul","Ya ayyuhal-muddatstsir","Alif lam mim"],
-["Surat yang menyebut malam yang lebih baik dari seribu bulan adalah...","Al-Qadr","Ad-Duha","Al-Bayyinah","Al-Insyirah"],
-["Surat Al-'Asr dibuka dengan sumpah demi...","Masa","Matahari","Malam","Buah tin"]
-].sort(()=>Math.random()-.5);
+let i=0,s=0,N=10,R=(m,x)=>m+Math.floor(Math.random()*(x-m+1)),
+q=[...Array(N)].map(()=>{
+ let x=R(2,12),y=R(2,12),o=R(0,2),
+ c=[x+y,x-y,x*y][o];
+ return[`${x} ${"+-×"[o]} ${y} = ?`,c,...new Set([c+1,c-1,c+10,c-10,c+2].sort(()=>Math.random()-.5))].slice(0,5)
+});
 function r(){
- if(i==q.length)return a.innerHTML=`<h2>Skor: ${s}/${q.length}</h2><button class=n onclick=location.reload()>Ulangi</button>`;
+ if(i==N)return a.innerHTML=`<h2>Skor: ${s}/${N}</h2><button class=n onclick=location.reload()>Ulangi</button>`;
  let[t,...o]=q[i],c=o[0];o.sort(()=>Math.random()-.5);
- a.innerHTML=`<p>${i+1}/${q.length}. ${t}</p>`;
+ a.innerHTML=`<p>${i+1}/${N}. ${t}</p>`;
  o.forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=()=>{
   a.querySelectorAll("button").forEach(y=>{y.disabled=1;if(y.textContent==c)y.className="ok"});
   x==c?s++:b.className="no";
